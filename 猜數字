@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+  <meta charset="UTF-8">
+  <title>猜數字小遊戲</title>
+  <style>
+    body {
+      font-family: Arial;
+      text-align: center;
+      background-color: #f0f4f8;
+      padding-top: 50px;
+    }
+
+    .game-box {
+      background: white;
+      width: 300px;
+      margin: auto;
+      padding: 20px;
+      border-radius: 10px;
+      box-shadow: 0 0 10px rgba(0,0,0,0.1);
+    }
+
+    input {
+      padding: 8px;
+      width: 100px;
+      font-size: 16px;
+    }
+
+    button {
+      padding: 8px 12px;
+      font-size: 16px;
+      cursor: pointer;
+      margin-top: 10px;
+    }
+
+    p {
+      margin-top: 15px;
+      font-weight: bold;
+    }
+  </style>
+</head>
+
+<body>
+  <div class="game-box">
+    <h1>🎯 猜數字遊戲</h1>
+    <p>請猜 1～100 的數字</p>
+
+    <input type="number" id="guess">
+    <br>
+    <button onclick="checkNumber()">猜！</button>
+
+    <p id="result"></p>
+  </div>
+
+  <script>
+    let answer = Math.floor(Math.random() * 100) + 1;
+
+    function checkNumber() {
+      const guess = document.getElementById("guess").value;
+      const result = document.getElementById("result");
+
+      if (guess == "") {
+        result.textContent = "請輸入數字！";
+        return;
+      }
+
+      if (guess > answer) {
+        result.textContent = "太大了 😅";
+      } else if (guess < answer) {
+        result.textContent = "太小了 🙃";
+      } else {
+        result.textContent = "🎉 恭喜猜對了！";
+      }
+    }
+  </script>
+</body>
+</html>
